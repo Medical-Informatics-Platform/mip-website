@@ -1,33 +1,34 @@
-import '../style.css'
+import '../style.css';
 
-function setupPreviewToggle() {
-  const previewFrame = document.querySelector('.preview-frame');
-  const previewToggle = document.querySelector('.expand-preview-btn');
+const menu = document.querySelector('.burger');
+const nav = document.querySelector('.nav');
 
-  if (!previewFrame || !previewToggle) {
-    return;
-  }
-
-  const setFullscreen = expanded => {
-    previewFrame.classList.toggle('fullscreen', expanded);
-    document.body.classList.toggle('fullscreen-active', expanded);
-    previewToggle.setAttribute('aria-expanded', String(expanded));
-    previewToggle.setAttribute('aria-label', expanded ? 'Close preview' : 'Expand preview');
-  };
-
-  previewToggle.addEventListener('click', () => {
-    setFullscreen(!previewFrame.classList.contains('fullscreen'));
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && previewFrame.classList.contains('fullscreen')) {
-      setFullscreen(false);
-    }
-  });
-
-  setFullscreen(false);
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  setupPreviewToggle();
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
 });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+const links = [...nav.querySelectorAll('a[href^="#"]')];
+function updateLocation() {
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  const active = atBottom ? links.at(-1) : links.findLast(link =>
+    document.querySelector(link.hash).getBoundingClientRect().top <= 90);
+  for (const link of links) {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', updateLocation, { passive: true });
+window.addEventListener('resize', updateLocation);
+updateLocation();
