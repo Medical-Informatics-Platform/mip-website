@@ -47,14 +47,15 @@ mip-website/
 ├── style.css           # Global stylesheet
 ├── package.json        # Project configuration
 ├── public/
-│   ├── img/            # Static images
-│   │   ├── eu-fund-logo.png
-│   │   ├── ebrains-logo.svg
-│   │   └── ...
-│   └── content/        # Content files
+│   ├── img/            # Diagrams and logos
+│   ├── robots-dev.txt  # Development indexing rules
+│   └── robots.txt      # Production indexing rules
 └── src/
-    └── main.js         # JavaScript entry point
+    ├── footer.css      # Partner and funding styles
+    └── main.js         # Navigation and stylesheet entry point
 ```
+
+Federation links open the [live MIP Data Catalog](https://datacatalogue.mip.ebrains.eu/#federations). The website stores no local federation list.
 
 ## Deployment
 
